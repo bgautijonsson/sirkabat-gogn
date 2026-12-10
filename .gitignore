@@ -1,0 +1,10 @@
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+**/data/raw/
+# cmdstan builds a binary beside each .stan file
+episodes/*/Stan/*
+!episodes/*/Stan/*.stan
+out/
+Gimaldid_Logo.svg

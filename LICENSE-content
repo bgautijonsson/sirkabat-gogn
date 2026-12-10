@@ -1,0 +1,14 @@
+Text and figures
+
+Copyright (c) 2025-2026 Sirkabát (Brynjólfur Gauti Jónsson and Georg Gylfason)
+
+The text (README files, alt texts) and the figures (PNG files) in this repository are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+The full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribute as: "Sirkabát (gimaldid.is)", with a link to this repository.
+
+This covers our own work only. The data in each episode's data/ folder belong to their providers and are
+used under the providers' own licences; see DATA-LICENSES.md and each episode's README. The code is under
+the MIT licence (LICENSE).
