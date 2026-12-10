@@ -1,8 +1,6 @@
 #' Sækir PX-Web-töflu Hagstofu Íslands sem tibble
 #'
-#' Hjúpur um JSON-viðmót PX-Web. Fyrir stakar fyrirspurnir við undirbúning þátta.
-#' Þættirnir nota yfirleitt pakkann {hagstofa}
-#' (https://github.com/bgautijonsson/hagstofa), sem gerir það sama með frestaðri síun (lazy filtering).
+#' Þættirnir nota yfirleitt pakkann hagstofa (https://github.com/bgautijonsson/hagstofa).
 #'
 #' @param table_path Slóð undir rót viðmótsins, t.d.
 #'   "Samfelag/vinnumarkadur/vinnumarkadsrannsokn/VIN01000.px"
@@ -44,8 +42,7 @@ px_to_tibble <- function(jsonstat2) {
   dims <- jsonstat2$dimension
   ids <- jsonstat2$id
 
-  # Gildi flokka verða að fylgja `index`-röð json-stat2 sjálfs, ekki röðinni sem
-  # `label`-hluturinn lendir í þegar hann er lesinn.
+  # Flokkar í `index`-röð, ekki röð `label`.
   levels_of <- function(d) {
     cd  <- dims[[d]]$category
     idx <- cd$index
@@ -55,17 +52,12 @@ px_to_tibble <- function(jsonstat2) {
     if (is.null(cd$label)) codes else unname(unlist(cd$label)[codes])
   }
 
-  # json-stat2 geymir `value` í línuröð: SÍÐASTA víddin breytist hraðast.
-  # expand.grid() breytir FYRSTU víddinni hraðast, svo hún er byggð í öfugri röð og
-  # dálkunum snúið aftur. Ef þetta fer úrskeiðis lendir hver tala án viðvörunar á
-  # röngu merki þegar tvær eða fleiri víddir hafa fleiri en eitt gildi.
+  # Í json-stat2 breytist síðasta víddin hraðast en í expand.grid() sú fyrsta, svo víddunum er snúið við.
   grid <- expand.grid(rev(lapply(ids, levels_of)), stringsAsFactors = FALSE)
   grid <- grid[, rev(seq_along(ids)), drop = FALSE]
   names(grid) <- ids
 
-  # `value` í json-stat2 getur verið þéttur vigur (array), fylltur með null eða
-  # gisinn (hlutur með 0-byggðum línulegum vísum). unlist() sleppir null án viðvörunar
-  # og hliðrar gildunum, svo vigur í fullri lengd er byggður sérstaklega.
+  # `value` getur verið vigur með null eða gisinn hlutur; unlist() myndi sleppa null.
   n <- nrow(grid)
   raw <- jsonstat2$value
   out <- rep(NA_real_, n)

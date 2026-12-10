@@ -1,7 +1,4 @@
-# episode_paths.R (birt): finnur möppu þáttar eftir auðkenni hans (slug).
-#
-# Vinnugeymsla hlaðvarpsins finnur þætti í skrá sinni yfir þá; þetta birta afrit þarf aðeins ep_dir(), svo kóði
-# þáttanna keyri hér óbreyttur. Þættirnir eru í episodes/<slug>/.
+# ep_dir(): mappa þáttar, episodes/<slug>/.
 
 ep_dir <- function(slug, ...) {
   d <- here::here("episodes", slug)

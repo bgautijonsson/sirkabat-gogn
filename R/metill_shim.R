@@ -1,18 +1,9 @@
-# metill_shim.R (birt): þau fáu föll pakkans `metill` sem birtu forskriftirnar kalla á.
-#
-# Sumir þættir voru keyrðir með `library(metill)`, hjálparpakka Brynjólfs sem er ekki á CRAN (útlit mynda og
-# íslenskt talnasnið). R/run_episode.R tengir þessa skrá í hans stað, svo þær forskriftir keyra óbreyttar án þess
-# að metill sé uppsettur. Föllin eru afrituð úr metill eins og hann var uppsettur 10. desember 2026, og með þeim
-# teiknast myndir 1. þáttar bæti fyrir bæti eins og þær fóru í loftið. Ef síðari þáttur kallar á annað metill-fall er
-# því bætt við hér svo hann keyri.
+# Föllin úr pakkanum `metill` sem forskriftirnar nota, svo ekki þurfi að setja hann upp.
 
-# Depends í metill: R/run_episode.R tengir þessa pakka þegar forskrift kallar á library(metill), rétt á undan
-# staðgenglinum, eins og library(metill) gerði. Föllin hér að neðan eru keyrð með nafnrými ggplot2 aðgengilegt, svo þau
-# virka hvort sem er.
+# Pakkar sem library(metill) tengdi.
 metill_depends <- c("ggplot2", "scales")
 
-# Öll föll sem metill flutti út. Forskrift sem kallar á fall sem er ekki skilgreint hér að neðan er stöðvuð og
-# fallið nefnt (R/run_episode.R athugar það fyrir keyrslu), svo hún stöðvist aldrei í miðjum klíðum.
+# Öll föll metill. run_episode.R stöðvar forskrift sem kallar á fall sem vantar hér.
 metill_exports <- c(
   "label_tala", "isk", "hlutf", "metill_ggplotly", "tala", "label_isk", "theme_visbending", "flokkar_palette",
   "theme_metill", "upload_to_database", "gogn_kosningarannsokn", "country_names", "init_db", "theme_gimaldid",
@@ -33,8 +24,7 @@ label_tala <- function(accuracy = 0.1, ...) {
   scales::label_number(big.mark = ".", decimal.mark = ",", accuracy = accuracy, ...)
 }
 
-# Útlit mynda Gímaldisins eins og þættirnir notuðu það: fyrirsagnir í IBM Plex Serif, texti í Roboto,
-# ljósrjómalitaður bakgrunnur. Séu þessar leturgerðir ekki uppsettar teiknar R með sjálfgefnu letri sínu.
+# Útlit Gímaldisins: IBM Plex Serif og Roboto.
 theme_gimaldid <- function() {
   title <- "#111827"
   subtitle <- "#111827"

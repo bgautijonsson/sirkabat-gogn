@@ -1,30 +1,10 @@
-# run_episode.R (birt): keyrir eina forskrift úr birtum þætti nákvæmlega eins og hún var birt.
+# Keyrir forskrift þáttar óbreytta:
 #
 #   Rscript R/run_episode.R [--project] episodes/<slug>/R/<script>.R
 #
-# Forskriftirnar eru birtar nákvæmlega eins og þær voru keyrðar þegar þátturinn fór í loftið. README-skrá hvers
-# þáttar gefur skipunina. Þetta keyrsluforrit lætur þær keyra hér án þess að breyta einu bæti í þeim:
-#
-# - með --project (þáttur sem var keyrður sem sérstakt R-verkefni, t.d. 1. þáttur): það afritar þáttinn (allt nema
-#   figures/) einu sinni í out/<slug>/ og keyrir forskriftina þar, með here::here() í rót afritsins. Birtu myndirnar
-#   í episodes/<slug>/figures/ eru því aldrei yfirskrifaðar og nýju myndirnar lenda í out/<slug>/ (Figures/ eða
-#   figures/, eftir því hvað forskriftin kallar möppuna). Án þess er forskriftin keyrð úr rót geymslunnar;
-# - `library(metill)` tengir R/metill_shim.R í staðinn (metill er hjálparpakki sem er ekki á CRAN; staðgengillinn
-#   hefur föllin sem birtu forskriftirnar kalla á) og forskrift sem kallar á metill-fall sem staðgengilinn vantar er
-#   stöðvuð áður en hún fer af stað;
-# - `svgparser::read_svg("Gimaldid_Logo.svg")` teiknar ekkert ef merkið er ekki til staðar: merki Gímaldisins er
-#   ekki hluti af þessari geymslu. Settu skrána í rót geymslunnar (og settu upp svgparser) til að teikna það;
-# - `hg_data(url)` (úr hagstofa-pakkanum) les `episodes/<slug>/data/reconstructed/<TABLE>.csv` í stað töflunnar á
-#   vefnum ef þátturinn hefur slíka skrá: töflu Hagstofunnar skorna niður í þau ár sem lágu fyrir þegar þátturinn fór í
-#   loftið, svo forskrift teiknar mynd þáttarins þótt Hagstofan hafi bætt við árum síðan. Þessar skrár voru gerðar eftir að þátturinn fór
-#   í loftið og README-skrá hans segir það (víddadálkar eru lesnir sem texti og síðasti dálkurinn sem tölur, eins og
-#   hagstofa-pakkinn skilar þeim). Eyddu skránni til að keyra á töflu dagsins;
-# - það prentar ekki, frekar en source(), gildi á efsta stigi forskriftar (stök `p1`-lína): ef mynd er prentuð fyrst
-#   breytist það hvernig ggsave() teiknar hana síðan, og myndir þáttanna voru vistaðar óprentaðar. Mynd sem
-#   forskrift prentar sérstaklega fer í PNG-tæki sem er hent, því Rscript hefur engan skjá.
-#
-# Aðeins grunn-R, nema readr til að lesa endurgerða töflu. README-skrá hvers þáttar telur upp pakkana sem
-# forskriftir hans hlaða.
+# Með --project er keyrt í afriti, out/<slug>/, svo birtu myndirnar haldist. `library(metill)` fær
+# R/metill_shim.R, merki Gímaldisins er sleppt ef það vantar og töflur í data/reconstructed/ eru lesnar
+# í stað þess að sækja þær á vefinn.
 
 local({
   args <- commandArgs(trailingOnly = TRUE)
@@ -36,7 +16,7 @@ local({
     for (loc in c("en_US.UTF-8", "C.UTF-8")) if (nzchar(suppressWarnings(Sys.setlocale("LC_ALL", loc)))) break
   }
 
-  # HVERS VEGNA: Rscript gefur sína eigin slóð með bilum kóðuðum sem "~+~".
+  # Rscript kóðar bil í slóðinni sem "~+~".
   self <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1]), fixed = TRUE)
   root <- normalizePath(file.path(dirname(self), ".."), mustWork = TRUE)
   script <- normalizePath(args[1], mustWork = TRUE)
@@ -49,8 +29,7 @@ local({
   episode <- file.path(root, "episodes", slug)
 
   if (project) {
-    # Afritið er gert einu sinni og síðan geymt, svo skrá sem fyrri forskrift í keyrsluröðinni skrifaði helst fyrir
-    # þá næstu. Eyddu out/<slug>/ til að byrja aftur frá birtu skránum.
+    # Afritið er geymt milli forskrifta. Eyddu out/<slug>/ til að byrja upp á nýtt.
     out <- file.path(root, "out", slug)
     published <- setdiff(
       list.files(episode, all.files = TRUE, no.. = TRUE, recursive = TRUE),
@@ -104,7 +83,7 @@ local({
       return(hagstofa::hg_data(url, ...))
     }
     message("run_episode.R: ", table, " er lesin \u00far episodes/", slug, "/data/reconstructed/", basename(file),
-      ", ekki s\u00f3tt \u00e1 vefinn (sj\u00e1 README-skr\u00e1 \u00fe\u00e1ttarins)")
+      ", ekki s\u00f3tt \u00e1 vefinn")
     n <- length(readr::spec_csv(file, n_max = 0)$cols)
     d <- readr::read_csv(file,
       col_types = paste0(strrep("c", n - 1), "d"), na = "", progress = FALSE,

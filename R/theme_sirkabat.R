@@ -1,22 +1,12 @@
-# theme_sirkabat.R
-# ggplot2-útlit Sirkabáts og íslenskt talnasnið (birt afrit af útliti hlaðvarpsins sjálfs).
-# Stíll Gímaldisins: IBM Plex Serif í fyrirsögnum, IBM Plex Sans í öllu öðru, texti #231F20 á #F8F7EF
-# og #F75426 sem áherslulitur.
-#
-# Letur: IBM Plex Serif og IBM Plex Sans (SIL Open Font License), sem fastar .ttf-skrár, frá
-# https://github.com/IBM/plex eða `brew install --cask font-ibm-plex-serif font-ibm-plex-sans`.
-# Án þeirra notar útlitið steinskriftarletur kerfisins (sans) og gefur viðvörun: myndirnar eru þá aðeins
-# frábrugðnar í leturgerð.
+# ggplot2-útlit Sirkabáts og íslenskt talnasnið.
+# Letur: IBM Plex Serif og IBM Plex Sans (https://github.com/IBM/plex). Án þeirra er notað sjálfgefið letur.
 
 library(ggplot2)
 library(scales)
 
 # --- Letur --------------------------------------------------------------------
 
-# HVERS VEGNA: "IBM Plex Sans" passar líka við breytilegu leturskrána sem er sett upp við hlið þeirra
-# föstu, svo hvaða þykkt mynd fengi færi eftir vélinni. Útlitið skráir föstu skrárnar undir eigin
-# fjölskylduheitum: venjulegt og feitt merkja þá alltaf sömu skrárnar (feitt = SemiBold, því Gímaldið
-# notar aldrei 700). Fyrirsagnir nota Medium-þykkt fótaletursins (serif), fyrirsagnaþykkt Gímaldisins.
+# Föstu leturskrárnar fá eigin heiti svo þykktin sé sú sama á öllum vélum.
 sirkabat_sans <- "Sirkabat Sans"
 sirkabat_serif <- "Sirkabat Serif"
 
@@ -58,7 +48,7 @@ sirkabat_colours <- c(
   "Vinnumarkaðsrannsókn" = "#377eb8"
 )
 
-# Aðallitur Gímaldisins: fyrir það eina sem mynd beinir sjónum að.
+# Áherslulitur Gímaldisins.
 sirkabat_accent <- "#F75426"
 
 scale_colour_sirkabat <- function(...) {

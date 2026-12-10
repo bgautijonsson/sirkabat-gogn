@@ -1,8 +1,4 @@
-# publish_figure.R (birt): vistar ggplot-mynd sem PNG með lýsingartexta (alt-texta) við hliðina.
-#
-# Sömu færibreytur og í hjálparfalli hlaðvarpsins sjálfs, svo kóði þáttanna keyri óbreyttur. Skrifar
-# episodes/<slug>/figures/<filename> (með ragg) og <filename>.alt.txt. tekið er við `mirror_to_vault` en það hunsað;
-# `logo = TRUE` er hunsað með skilaboðum (merkið er ekki hluti af þessari geymslu).
+# publish_figure(): vistar mynd sem PNG ásamt alt-texta. Merkið er ekki hér, svo `logo` er hunsað.
 
 publish_figure <- function(plot, filename, episode, alt, mirror_to_vault = FALSE,
                            width = 1200, height = 800, res = 144, logo = FALSE, part = NULL) {
