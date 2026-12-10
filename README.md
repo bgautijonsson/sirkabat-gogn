@@ -1,6 +1,6 @@
 # Sirkabát: gögn og kóði
 
-Gögn og R-kóði að baki þáttum [Sirkabáts](https://gimaldid.is), hlaðvarps Gímaldisins um tölurnar í fréttunum og fréttirnar í tölunum.
+Gögn og R-kóði að baki þáttum [Sirkabáts](https://gimaldid.is), hlaðvarpsins sem skoðar tölurnar í fréttunum og fréttirnar í tölunum.
 
 Hver þáttur á sína möppu undir `episodes/`. Kóðinn er eins og hann var keyrður fyrir þáttinn.
 
