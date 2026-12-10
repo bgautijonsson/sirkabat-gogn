@@ -1,23 +1,25 @@
-# metill_shim.R (public): the few functions of the `metill` package that the published scripts call.
+# metill_shim.R (birt): þau fáu föll pakkans `metill` sem birtu forskriftirnar kalla á.
 #
-# Some episodes ran with `library(metill)`, Brynjólfur's helper package, not on CRAN (its theme and Icelandic
-# number formatters). R/run_episode.R attaches this file in its place, so those scripts run unchanged without
-# metill installed. The functions are copied from metill as installed on 2026-12-10, which redraws the aired figures
-# of episode 1 byte for byte. Adding one here is how a later episode that calls another metill function gets to run.
+# Sumir þættir voru keyrðir með `library(metill)`, hjálparpakka Brynjólfs sem er ekki á CRAN (útlit mynda og
+# íslenskt talnasnið). R/run_episode.R tengir þessa skrá í hans stað, svo þær forskriftir keyra óbreyttar án þess
+# að metill sé uppsettur. Föllin eru afrituð úr metill eins og hann var uppsettur 10. desember 2026, og með þeim
+# teiknast myndir 1. þáttar bæti fyrir bæti eins og þær fóru í loftið. Ef síðari þáttur kallar á annað metill-fall er
+# því bætt við hér svo hann keyri.
 
-# metill's Depends: R/run_episode.R attaches these when a script calls library(metill), just before the shim, as
-# library(metill) did. The functions below are evaluated with ggplot2's namespace in scope, so they work either way.
+# Depends í metill: R/run_episode.R tengir þessa pakka þegar forskrift kallar á library(metill), rétt á undan
+# staðgenglinum, eins og library(metill) gerði. Föllin hér að neðan eru keyrð með nafnrými ggplot2 aðgengilegt, svo þau
+# virka hvort sem er.
 metill_depends <- c("ggplot2", "scales")
 
-# Every function metill exported. A script that calls one not defined below is stopped with its name
-# (R/run_episode.R checks before it runs), never left to fail halfway.
+# Öll föll sem metill flutti út. Forskrift sem kallar á fall sem er ekki skilgreint hér að neðan er stöðvuð og
+# fallið nefnt (R/run_episode.R athugar það fyrir keyrslu), svo hún stöðvist aldrei í miðjum klíðum.
 metill_exports <- c(
   "label_tala", "isk", "hlutf", "metill_ggplotly", "tala", "label_isk", "theme_visbending", "flokkar_palette",
   "theme_metill", "upload_to_database", "gogn_kosningarannsokn", "country_names", "init_db", "theme_gimaldid",
   "label_hlutf"
 )
 
-# Icelandic number formatting: "." for thousands, "," for decimals.
+# Íslenskt talnasnið: "." sem þúsundaskil og "," sem tugabrotskommu.
 hlutf <- function(x, accuracy = 0.1, ...) {
   scales::percent(x, big.mark = ".", decimal.mark = ",", accuracy = accuracy, ...)
 }
@@ -31,8 +33,8 @@ label_tala <- function(accuracy = 0.1, ...) {
   scales::label_number(big.mark = ".", decimal.mark = ",", accuracy = accuracy, ...)
 }
 
-# Gímaldið's figure style as the episodes used it: IBM Plex Serif titles, Roboto text, a cream background.
-# Without those fonts installed, R draws in its default font.
+# Útlit mynda Gímaldisins eins og þættirnir notuðu það: fyrirsagnir í IBM Plex Serif, texti í Roboto,
+# ljósrjómalitaður bakgrunnur. Séu þessar leturgerðir ekki uppsettar teiknar R með sjálfgefnu letri sínu.
 theme_gimaldid <- function() {
   title <- "#111827"
   subtitle <- "#111827"

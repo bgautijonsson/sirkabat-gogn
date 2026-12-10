@@ -1,23 +1,24 @@
-# Data licences
+# Leyfi gagna
 
-Every data file in this repository comes from a provider listed here, under that provider's licence or, where
-noted below, published with the provider's agreement. Each
-episode's `public.toml` names, per dataset, the provider, the tables, the licence and the basis on which we
-republish it; the episode's README shows the same as a table.
+Öll gögn í þessari geymslu koma frá gagnaveitanda sem talinn er upp hér og eru birt samkvæmt leyfisskilmálum hans eða, þar
+sem það er tekið fram hér að neðan, með sérstöku samþykki hans. Í `public.toml` hvers þáttar kemur fram, fyrir hvert gagnasafn,
+hver gagnaveitandinn er, hvaða töflur eiga í hlut, hvaða leyfi gildir og á hvaða grundvelli við birtum gögnin. Í
+README-skrá þáttarins er sama efni sett fram í töflu.
 
-## Hagstofa Íslands (Statistics Iceland)
+## Hagstofa Íslands
 
-- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
-- Terms: https://statice.is/publications/open-data-access ("All published content on the Statistics Iceland
-  website may be reused, copied, and shared in any format or medium", with Statistics Iceland credited).
-- Attribution: "Heimild: Hagstofa Íslands" (in English: "Source: Statistics Iceland"), with the table id.
-- Files: processed extracts of PX tables; the scripts that fetch them name each table id and URL.
+- Leyfi: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- Skilmálar: https://statice.is/publications/open-data-access (Allt efni sem birt er á vef Hagstofunnar má nota
+  aftur, afrita og deila á hvaða formi sem er, ef Hagstofu Íslands er getið sem heimildar).
+- Svona skal geta heimildar: „Heimild: Hagstofa Íslands“, ásamt auðkenni töflunnar.
+- Skrár: unnir útdrættir úr PX-töflum. Forskriftirnar sem sækja þá nefna auðkenni og slóð hverrar töflu.
 
-### Tables Hagstofa prepared on request
+### Töflur sem Hagstofan vann að beiðni
 
-Some tables are not among Hagstofa's published tables but were prepared for an episode on request. They are
-published here with Hagstofa's agreement; the episode's `public.toml` says so per file. Episode 1:
-`episodes/frjosemi/data/frjosemi_124.csv` (fertility of immigrant women and of other women, 1998-2024).
-Attribution: "Heimild: Hagstofa Íslands (unnið að beiðni Sirkabáts)".
+Sumar töflur eru ekki meðal birtra taflna Hagstofunnar heldur voru unnar að beiðni fyrir tiltekinn þátt. Þær eru
+birtar hér með samþykki Hagstofunnar og `public.toml` þáttarins segir það um hverja skrá. Þáttur 1:
+`episodes/frjosemi/data/frjosemi_124.csv` (frjósemi innflytjendakvenna og annarra kvenna, 1998–2024).
+Svona skal geta heimildar: „Heimild: Hagstofa Íslands (unnið að beiðni Sirkabáts)“.
 
-No other provider's data is in this repository yet. A provider is added here before any of its data is.
+Enn sem komið er eru engin gögn frá öðrum gagnaveitendum í þessari geymslu. Gagnaveitandi er færður hér inn áður
+en nokkur gögn frá honum eru birt.

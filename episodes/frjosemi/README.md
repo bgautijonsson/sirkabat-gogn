@@ -1,63 +1,66 @@
 # Frjósemi
 
-Þáttur 1 of Sirkabát, published 2025-11-11.
+Þáttur 1 af Sirkabáti, birtur 11. nóvember 2025.
 
-Episode 1 compared Iceland's annual total fertility rate (TFR) with completed cohort fertility (CFR), with each
-cohort shifted 30 years forward, after a similar chart by Our World in Data, and compared the fertility of
-immigrant women with that of other women. `R/tfr_cohort.R` draws `figures/cfr_tfr.png` from Hagstofa's MAN05202
-and MAN05301 (its figures for the cohorts 1976-1990 are Hagstofa's own projection from earlier cohorts).
-`R/mynd_124_vs_rest.R` draws `figures/frjosemi.png` from `data/frjosemi_124.csv`, a table Hagstofa prepared on
-request for the episode, and MAN05202; it also draws two figures that are not published here. Heimild: Hagstofa
-Íslands.
+Í 1. þætti var heildarfrjósemi á Íslandi ár hvert (TFR) borin saman við fullnaðarfrjósemi árganga (CFR), þar sem
+hver árgangur er færður 30 ár fram í tímann, að fyrirmynd svipaðrar myndar frá Our World in Data. Einnig var
+frjósemi innflytjendakvenna borin saman við frjósemi annarra kvenna. `R/tfr_cohort.R` teiknar `figures/cfr_tfr.png`
+úr töflum Hagstofunnar MAN05202 og MAN05301 (tölur MAN05301 fyrir árgangana 1976–1990 eru spá Hagstofunnar sjálfrar
+út frá eldri árgöngum). `R/mynd_124_vs_rest.R` teiknar `figures/frjosemi.png` úr `data/frjosemi_124.csv`, töflu
+sem Hagstofan vann að beiðni fyrir þáttinn, og MAN05202; forskriftin teiknar líka tvær myndir sem eru ekki birtar hér.
+Heimild: Hagstofa Íslands.
 
-## As aired
+## Eins og þátturinn fór í loftið
 
-Everything here is the analysis as it was in the episode: code, data and figures come from production commit `e046ff6`, and the data are as of 2025-11-11. Later revisions, if any, are published separately and never replace this folder.
+Allt hér er greiningin eins og hún var í þættinum: kóðinn, gögnin og myndirnar eru teknar úr vinnugeymslu hlaðvarpsins eins og hún var í færslu (commit) `e046ff6` og gögnin eru eins og þau stóðu 11. nóvember 2025. Síðari útgáfur greiningarinnar, ef einhverjar verða, eru birtar sérstaklega og koma aldrei í stað þessarar möppu.
 
-Both scripts fetch Hagstofa tables live from the PX-Web API, and the extracts they ran on (2025-11-11) were not
-saved; the API serves only the current version. Run today, neither redraws the aired figure exactly:
+Báðar forskriftirnar sækja töflur Hagstofunnar beint úr PX-Web-viðmótinu og útdrættirnir sem þær voru keyrðar á
+(11. nóvember 2025) voru ekki vistaðir, því viðmótið afhendir aðeins nýjustu útgáfu hverrar töflu. Séu þær keyrðar
+í dag teiknar hvorug forskriftin nákvæmlega sömu mynd og í þættinum:
 
-- `figures/frjosemi.png`: the immigrant and other-women lines come from `data/frjosemi_124.csv`, saved as aired.
-  The line for all women is Hagstofa's MAN05202, which now includes 2025. `data/reconstructed/MAN05202.csv` is
-  MAN05202 reconstructed on 2026-12-10 by limiting it to years up to 2024, the data available when the episode
-  aired on 2025-11-11. It is not a file saved at broadcast. `R/run_episode.R` reads it in place of the live table,
-  and the script then redraws the aired figure byte for byte with Gímaldið's logo in place (checked 2026-12-10;
-  without the logo the figure is the same but for it). Delete it to run on today's table.
-- `figures/cfr_tfr.png`: Hagstofa has since revised MAN05301 (updated 2026-05-05): it added the 1991 cohort and
-  revised its projection for the cohorts 1976-1990 (read off the aired figure, the 1990 cohort was about 2.40; the
-  table now gives 2.48). MAN05202 comes from the reconstruction above, but MAN05301 is fetched live, so today's run
-  draws today's projection.
+- `figures/frjosemi.png`: línurnar fyrir innflytjendakonur og aðrar konur koma úr `data/frjosemi_124.csv`, sem
+  var vistuð eins og hún var notuð í þættinum. Línan fyrir allar konur kemur úr töflu Hagstofunnar MAN05202, sem
+  nær nú líka yfir árið 2025. `data/reconstructed/MAN05202.csv` er MAN05202 endurgerð 10. desember 2026 með því að
+  takmarka hana við árin til og með 2024, þau gögn sem lágu fyrir þegar þátturinn fór í loftið 11. nóvember 2025.
+  Hún er ekki skrá sem var vistuð við útsendingu. `R/run_episode.R` les hana í stað töflunnar á vefnum og
+  forskriftin teiknar þá sömu mynd og í þættinum, bæti fyrir bæti, þegar merki Gímaldisins er til staðar (athugað
+  10. desember 2026; án merkisins er myndin eins að öðru leyti). Eyddu skránni til að keyra á töflu dagsins.
+- `figures/cfr_tfr.png`: Hagstofan hefur síðan endurskoðað MAN05301 (uppfærð 5. maí 2026). Hún bætti við
+  árganginum 1991 og endurskoðaði spá sína fyrir árgangana 1976–1990 (af myndinni í þættinum má lesa um 2,40 fyrir
+  árganginn 1990; taflan gefur nú 2,48). MAN05202 kemur úr endurgerðinni hér að ofan en MAN05301 er sótt beint, svo
+  keyrsla í dag teiknar spá dagsins í dag.
 
-The scripts are exactly as they ran then, from the episode's own project folder, with the `metill` R package and
-Gímaldið's logo. `R/run_episode.R` runs them unchanged without either (see Run); with today's data and the same
-logo (drawn with the `svgparser` package, github.com/coolbutuseless/svgparser) it gives files byte-identical to
-running them with `metill` (checked 2026-12-10). The figures use the fonts
-IBM Plex Serif, Roboto and Lato where installed (all free, from Google Fonts); R falls back to its default font.
+Forskriftirnar eru nákvæmlega eins og þær voru keyrðar þá, úr verkefnismöppu þáttarins, með R-pakkanum `metill`
+og merki Gímaldisins. `R/run_episode.R` keyrir þær óbreyttar án hvors tveggja (sjá Keyrsla). Með gögnum dagsins
+og sama merki (teiknuðu með pakkanum `svgparser`, github.com/coolbutuseless/svgparser) gefur keyrsluforritið
+nákvæmlega sömu skrár, bæti fyrir bæti, og þegar forskriftirnar eru keyrðar með `metill` (athugað 10. desember 2026). Myndirnar nota
+leturgerðirnar IBM Plex Serif, Roboto og Lato séu þær uppsettar (allar ókeypis, frá Google Fonts); annars notar R
+sjálfgefið letur sitt.
 
-## Run
+## Keyrsla
 
-The R packages the scripts load:
+R-pakkarnir sem forskriftirnar hlaða:
 
 ```r
 install.packages(c("here", "tidyverse", "patchwork", "ggtext", "geomtextpath", "gt", "gtExtras", "glue", "janitor", "ragg", "remotes"))
 remotes::install_github("bgautijonsson/hagstofa")
 ```
 
-From the repository root, in this order (`R/run_episode.R` runs each script unchanged; see the repository README, and the fresh figures land in `out/frjosemi/`):
+Úr rót geymslunnar, í þessari röð (`R/run_episode.R` keyrir hverja forskrift óbreytta; sjá README-skrá geymslunnar. Nýju myndirnar lenda í `out/frjosemi/`):
 
 ```bash
 Rscript R/run_episode.R --project episodes/frjosemi/R/tfr_cohort.R
 Rscript R/run_episode.R --project episodes/frjosemi/R/mynd_124_vs_rest.R
 ```
 
-## Data
+## Gögn
 
-| Dataset | Provider | Tables | Licence | Files |
+| Gagnasafn | Veitandi | Töflur | Leyfi | Skrár |
 |---|---|---|---|---|
-| Fertility by mother's background, 1998-2024 | Hagstofa Íslands |  | Published with Hagstofa Íslands's agreement; not one of its published tables | `data/frjosemi_124.csv` |
-| Fertility and reproduction rates, 1853-2024 (reconstructed) | Hagstofa Íslands | MAN05202 | CC BY 4.0 | `data/reconstructed/MAN05202.csv` |
+| Frjósemi eftir bakgrunni móður, 1998–2024 | Hagstofa Íslands |  | Birt með samþykki Hagstofu Íslands; ekki meðal birtra taflna hennar | `data/frjosemi_124.csv` |
+| Frjósemi og fólksfjölgunarhlutfall, 1853–2024 (endurgerð) | Hagstofa Íslands | MAN05202 | CC BY 4.0 | `data/reconstructed/MAN05202.csv` |
 
-- **Fertility by mother's background, 1998-2024**: Heimild: Hagstofa Íslands (unnið að beiðni Sirkabáts). Rights: Hagstofa agreed to publication (per Brynjólfur, 2026-12-10). A table Hagstofa prepared on request for the episode: annual total fertility of immigrant women and of all other women
-- **Fertility and reproduction rates, 1853-2024 (reconstructed)**: Heimild: Hagstofa Íslands (MAN05202, takmörkuð við árin til 2024). Rights: Hagstofa Íslands publishes its content under CC BY 4.0, crediting Statistics Iceland (statice.is/publications/open-data-access). Reconstructed: 2026-12-10, by limiting MAN05202 to years up to 2024, the data available when the episode aired on 2025-11-11. Not a file saved at broadcast. The column names are today's table's
+- **Frjósemi eftir bakgrunni móður, 1998–2024**: Heimild: Hagstofa Íslands (unnið að beiðni Sirkabáts). Grundvöllur birtingar: Hagstofan samþykkti birtinguna (að sögn Brynjólfs, 10. desember 2026). Tafla sem Hagstofan vann að beiðni fyrir þáttinn: heildarfrjósemi innflytjendakvenna og allra annarra kvenna ár hvert
+- **Frjósemi og fólksfjölgunarhlutfall, 1853–2024 (endurgerð)**: Heimild: Hagstofa Íslands (MAN05202, takmörkuð við árin til og með 2024). Grundvöllur birtingar: Hagstofa Íslands birtir efni sitt undir CC BY 4.0-leyfi, sem krefst þess að Hagstofu Íslands sé getið sem heimildar (statice.is/publications/open-data-access). Endurgerð: 10. desember 2026, með því að takmarka MAN05202 við árin til og með 2024, þau gögn sem lágu fyrir þegar þátturinn fór í loftið 11. nóvember 2025. Ekki skrá sem var vistuð við útsendingu. Dálkaheitin eru heiti töflunnar eins og hún er í dag
 
-Code: MIT (`LICENSE`). Text and figures: CC BY 4.0 (`LICENSE-content`). Data: each provider's own licence (`DATA-LICENSES.md`).
+Kóði: MIT-leyfi (`LICENSE`). Texti og myndir: CC BY 4.0 (`LICENSE-content`). Gögn: samkvæmt leyfisskilmálum hvers gagnaveitanda (`DATA-LICENSES.md`).

@@ -1,22 +1,22 @@
 # theme_sirkabat.R
-# Sirkabát's ggplot2 theme and Icelandic number formatters (public copy of the podcast's own theme).
-# Gímaldið's style: IBM Plex Serif for titles, IBM Plex Sans for everything else, text #231F20 on #F8F7EF,
-# and #F75426 as the accent.
+# ggplot2-útlit Sirkabáts og íslenskt talnasnið (birt afrit af útliti hlaðvarpsins sjálfs).
+# Stíll Gímaldisins: IBM Plex Serif í fyrirsögnum, IBM Plex Sans í öllu öðru, texti #231F20 á #F8F7EF
+# og #F75426 sem áherslulitur.
 #
-# Fonts: IBM Plex Serif and IBM Plex Sans (SIL Open Font License), as static .ttf files, from
-# https://github.com/IBM/plex or `brew install --cask font-ibm-plex-serif font-ibm-plex-sans`.
-# Without them the theme falls back to the system sans font with a warning: the figures then differ
-# only in typeface.
+# Letur: IBM Plex Serif og IBM Plex Sans (SIL Open Font License), sem fastar .ttf-skrár, frá
+# https://github.com/IBM/plex eða `brew install --cask font-ibm-plex-serif font-ibm-plex-sans`.
+# Án þeirra notar útlitið steinskriftarletur kerfisins (sans) og gefur viðvörun: myndirnar eru þá aðeins
+# frábrugðnar í leturgerð.
 
 library(ggplot2)
 library(scales)
 
-# --- Fonts --------------------------------------------------------------------
+# --- Letur --------------------------------------------------------------------
 
-# WHY: "IBM Plex Sans" also matches the variable-font file installed beside the static cuts, so
-# which weight a figure gets would depend on the machine. The theme registers the static files
-# under its own family names: plain and bold then always mean the same cuts (bold = SemiBold, as
-# Gímaldið never sets 700). Titles use the serif's Medium, Gímaldið's heading weight.
+# HVERS VEGNA: "IBM Plex Sans" passar líka við breytilegu leturskrána sem er sett upp við hlið þeirra
+# föstu, svo hvaða þykkt mynd fengi færi eftir vélinni. Útlitið skráir föstu skrárnar undir eigin
+# fjölskylduheitum: venjulegt og feitt merkja þá alltaf sömu skrárnar (feitt = SemiBold, því Gímaldið
+# notar aldrei 700). Fyrirsagnir nota Medium-þykkt fótaletursins (serif), fyrirsagnaþykkt Gímaldisins.
 sirkabat_sans <- "Sirkabat Sans"
 sirkabat_serif <- "Sirkabat Serif"
 
@@ -32,8 +32,8 @@ register_sirkabat_fonts <- function() {
             "IBMPlexSerif-MediumItalic.ttf", "IBMPlexSerif-SemiBoldItalic.ttf")
   found <- vapply(need, find, character(1))
   if (anyNA(found)) {
-    warning("IBM Plex fonts not found (", paste(need[is.na(found)], collapse = ", "),
-            "); using the system sans font", call. = FALSE)
+    warning("IBM Plex-letur fannst ekki (", paste(need[is.na(found)], collapse = ", "),
+            "); steinskriftarletur kerfisins notað", call. = FALSE)
     sirkabat_sans <<- "sans"
     sirkabat_serif <<- "sans"
     return(invisible(c(sirkabat_sans, sirkabat_serif)))
@@ -51,14 +51,14 @@ register_sirkabat_fonts <- function() {
 }
 register_sirkabat_fonts()
 
-# --- Colour palette -----------------------------------------------------------
+# --- Litir --------------------------------------------------------------------
 
 sirkabat_colours <- c(
   "Skráð atvinnuleysi" = "#e41a1c",
   "Vinnumarkaðsrannsókn" = "#377eb8"
 )
 
-# Gímaldið's main colour: for the one thing a figure points at.
+# Aðallitur Gímaldisins: fyrir það eina sem mynd beinir sjónum að.
 sirkabat_accent <- "#F75426"
 
 scale_colour_sirkabat <- function(...) {
@@ -69,7 +69,7 @@ scale_fill_sirkabat <- function(...) {
   scale_fill_manual(values = sirkabat_colours, ...)
 }
 
-# --- Theme --------------------------------------------------------------------
+# --- Útlit --------------------------------------------------------------------
 
 theme_sirkabat <- function(base_size = 14) {
   ink <- "#231F20"
@@ -155,7 +155,7 @@ theme_sirkabat <- function(base_size = 14) {
     )
 }
 
-# --- Icelandic label formatters -----------------------------------------------
+# --- Íslenskt talnasnið --------------------------------------------------------
 
 label_hlutf <- function(accuracy = 0.1, ...) {
   label_percent(

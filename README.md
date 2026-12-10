@@ -1,49 +1,58 @@
 # Sirkabát: gögn og kóði
 
-Code, processed data and figures behind episodes of **Sirkabát**, an Icelandic podcast about the numbers
-in the news: where a number comes from, how it is measured, what it tells us and how it is used.
-Sirkabát is part of [Gímaldið](https://gimaldid.is).
+Hér eru kóðinn, unnin gögn og myndir að baki þáttum **Sirkabáts**, íslensks hlaðvarps um tölurnar í fréttunum:
+hvaðan talan kemur, hvernig hún er mæld, hvað hún segir okkur og hvernig hún er notuð. Sirkabát er hluti af
+[Gímaldinu](https://gimaldid.is).
 
-This repository is generated from the podcast's working repository: each episode lists in its
-`public.toml` exactly which files are published, and the data sources and licences behind them.
-`episodes.json` lists the episodes here.
+Þessi geymsla er búin til úr vinnugeymslu hlaðvarpsins. Í `public.toml` hvers þáttar kemur nákvæmlega fram hvaða
+skrár eru birtar, hvaðan gögnin koma og með hvaða leyfi. Í `episodes.json` er listi yfir þættina sem hér eru.
 
-## Layout
+## Skipulag
 
-| Path | What |
+| Slóð | Hvað |
 |---|---|
-| `episodes/<slug>/` | one episode: its README (how to run it, its data and licences), `R/`, `data/`, `figures/` |
-| `R/` | `run_episode.R` (runs an episode's scripts, below) and `metill_shim.R`; shared helpers: `theme_sirkabat.R` (the figures' look), `publish_figure.R`, `episode_paths.R` (`ep_dir()`), `fetch_px.R` |
-| `episodes.json` | the episodes in this repository: slug, number, title, date, topic |
+| `episodes/<slug>/` | einn þáttur: README-skrá (hvernig hann er keyrður, gögnin og leyfin), `R/`, `data/`, `figures/` |
+| `R/` | `run_episode.R` (keyrir forskriftir þáttar, sjá hér að neðan) og `metill_shim.R`; sameiginleg hjálparföll: `theme_sirkabat.R` (útlit myndanna), `publish_figure.R`, `episode_paths.R` (`ep_dir()`), `fetch_px.R` |
+| `episodes.json` | þættirnir í þessari geymslu: auðkenni (slug), númer, titill, dagsetning, efni |
 
-## Running an episode
+## Að keyra þátt
 
-R (4.4 or later) and the packages each episode's README names; most episodes fetch from the public Hagstofa
-PX-Web API with the [{hagstofa}](https://github.com/bgautijonsson/hagstofa) package
-(`remotes::install_github("bgautijonsson/hagstofa")`). Run the scripts from the repository root, in the order the
-episode's README gives, through `R/run_episode.R`, e.g.
+Það þarf R (4.4 eða nýrra) og pakkana sem nefndir eru í README-skrá hvers þáttar. Flestir þættir sækja gögn í
+opið PX-Web-viðmót Hagstofunnar með pakkanum [{hagstofa}](https://github.com/bgautijonsson/hagstofa)
+(`remotes::install_github("bgautijonsson/hagstofa")`). Forskriftirnar eru keyrðar úr rót geymslunnar, í þeirri röð
+sem README-skrá þáttarins segir, með `R/run_episode.R`, til dæmis:
 
 ```bash
 Rscript R/run_episode.R --project episodes/frjosemi/R/tfr_cohort.R
 ```
 
-The scripts are published exactly as they ran for the episode, and `R/run_episode.R` runs them without changing
-them:
+Forskriftirnar eru birtar nákvæmlega eins og þær voru keyrðar fyrir þáttinn og `R/run_episode.R` keyrir þær án
+þess að breyta þeim:
 
-- Some scripts load `metill`, a helper package that is not on CRAN; the runner gives them `R/metill_shim.R` instead (the
-  same theme and number formats), so `metill` need not be installed.
-- Gímaldið's logo is not in this repository; figures are drawn without it.
-- An episode that ran as its own R project (`--project` in its README) runs in a scratch copy, `out/<slug>/`, so
-  the published figures in `episodes/<slug>/figures/` stay as published and the fresh ones land in `out/<slug>/`.
+- Sumar forskriftir hlaða pakkanum `metill`, hjálparpakka sem er ekki á CRAN. Keyrsluforritið hleður
+  `R/metill_shim.R` í stað `metill` (sama útlit og sama talnasnið), svo ekki þarf að setja `metill` upp.
+- Merki Gímaldisins er ekki í þessari geymslu og myndirnar eru teiknaðar án þess.
+- Þáttur sem var keyrður sem sérstakt R-verkefni (`--project` í README-skrá hans) er keyrður í vinnuafriti,
+  `out/<slug>/`. Þannig haldast birtu myndirnar í `episodes/<slug>/figures/` óbreyttar og nýju myndirnar lenda í
+  `out/<slug>/`.
 
-Scripts that fetch live data draw today's data, which may differ from what aired; each episode's README says
-what of its data was saved and what has changed since. Where a Hagstofa table can be cut back exactly to what the
-episode could see, it is published as `episodes/<slug>/data/reconstructed/<TABLE>.csv`, labelled as made after the
-episode aired, and the runner reads it in place of the live table (delete it to run on today's table).
-Figures use the fonts their README names where installed.
+Forskriftir sem sækja gögn beint nota gögn dagsins í dag, sem geta verið önnur en þau sem notuð voru í þættinum.
+Í README-skrá hvers þáttar kemur fram hvaða gögn voru vistuð og hvað hefur breyst síðan. Þegar hægt er að skera
+töflu Hagstofunnar nákvæmlega niður í það sem þátturinn hafði aðgang að er hún birt sem
+`episodes/<slug>/data/reconstructed/<TABLE>.csv` og þess getið að hún hafi verið gerð eftir að þátturinn fór í
+loftið. Keyrsluforritið les hana í stað töflunnar á vefnum (eyddu skránni til að keyra á töflu dagsins). Myndirnar nota
+leturgerðirnar sem README-skrá þáttarins nefnir, séu þær uppsettar.
 
-## Licences
+## Leyfi
 
-- Code: MIT (`LICENSE`).
-- Our text and figures: CC BY 4.0 (`LICENSE-content`).
-- Data: each provider's own licence (`DATA-LICENSES.md`); Hagstofa Íslands publishes under CC BY 4.0.
+- **Kóði**: MIT-leyfi (`LICENSE`). Það má nota kóðann, breyta honum og dreifa honum, líka í söluskyni, ef
+  höfundarréttar- og leyfisyfirlýsingin fylgir með. Kóðinn er látinn í té án nokkurrar ábyrgðar. Sjá
+  [opensource.org/license/mit](https://opensource.org/license/mit).
+- **Texti og myndir okkar**: Creative Commons Attribution 4.0 International, CC BY 4.0 (`LICENSE-content`). Það má
+  afrita efnið, dreifa því og aðlaga það í hvaða tilgangi sem er, líka í söluskyni, ef höfundar er getið
+  („Sirkabát (gimaldid.is)“ með tengli á þessa geymslu), vísað í leyfið og tekið fram ef efninu var breytt. Samantekt á íslensku:
+  [creativecommons.org/licenses/by/4.0/deed.is](https://creativecommons.org/licenses/by/4.0/deed.is). Ekki er til
+  opinber íslensk þýðing á lagatexta leyfisins, svo enski textinn gildir.
+- **Gögn**: samkvæmt leyfisskilmálum hvers gagnaveitanda (`DATA-LICENSES.md`). Hagstofa Íslands birtir efni sitt undir CC BY 4.0.
+
+Leyfistextarnir sjálfir, `LICENSE` og `LICENSE-content`, eru á ensku því þeir eru hinir opinberu lagatextar.

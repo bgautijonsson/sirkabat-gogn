@@ -1,55 +1,56 @@
-# run_episode.R (public): run one published episode script exactly as it was published.
+# run_episode.R (birt): keyrir eina forskrift úr birtum þætti nákvæmlega eins og hún var birt.
 #
 #   Rscript R/run_episode.R [--project] episodes/<slug>/R/<script>.R
 #
-# The scripts are published exactly as they ran when the episode aired. Each episode's README gives the command.
-# This runner lets them run here without changing a byte of them:
+# Forskriftirnar eru birtar nákvæmlega eins og þær voru keyrðar þegar þátturinn fór í loftið. README-skrá hvers
+# þáttar gefur skipunina. Þetta keyrsluforrit lætur þær keyra hér án þess að breyta einu bæti í þeim:
 #
-# - with --project (an episode that ran as its own R project, e.g. episode 1): it copies the episode (all but its
-#   figures/) to out/<slug>/ once, and runs the script there, with here::here() rooted in that copy, so the published
-#   figures in episodes/<slug>/figures/ are never overwritten and the fresh ones land in out/<slug>/ (Figures/ or
-#   figures/, as the script names it). Without it the script runs from the repository root;
-# - `library(metill)` attaches R/metill_shim.R instead (metill, a helper package not on CRAN; the shim holds the
-#   functions the published scripts call), and a script that calls a metill function the shim lacks is stopped
-#   before it runs;
-# - `svgparser::read_svg("Gimaldid_Logo.svg")` draws nothing when the logo isn't there: Gímaldið's logo is not
-#   part of this repository. Put the file in the repository root (and install svgparser) to draw it;
-# - `hg_data(url)` (the hagstofa package) reads `episodes/<slug>/data/reconstructed/<TABLE>.csv` instead of the live
-#   table when the episode has one: a Hagstofa table cut back to the years the episode could see, so a script redraws
-#   its aired figure though Hagstofa has added years since. These files were made after the episode aired and say so
-#   in its README (dimension columns read as text, the last column as numbers, as hagstofa returns them). Delete one
-#   to run on today's table;
-# - like source(), it does not print a script's top-level values (a bare `p1` line): printing a figure first
-#   changes how ggsave() then draws it, and the aired figures were saved unprinted; a plot a script prints
-#   explicitly goes to a throwaway PNG device, since Rscript has no screen.
+# - með --project (þáttur sem var keyrður sem sérstakt R-verkefni, t.d. 1. þáttur): það afritar þáttinn (allt nema
+#   figures/) einu sinni í out/<slug>/ og keyrir forskriftina þar, með here::here() í rót afritsins. Birtu myndirnar
+#   í episodes/<slug>/figures/ eru því aldrei yfirskrifaðar og nýju myndirnar lenda í out/<slug>/ (Figures/ eða
+#   figures/, eftir því hvað forskriftin kallar möppuna). Án þess er forskriftin keyrð úr rót geymslunnar;
+# - `library(metill)` tengir R/metill_shim.R í staðinn (metill er hjálparpakki sem er ekki á CRAN; staðgengillinn
+#   hefur föllin sem birtu forskriftirnar kalla á) og forskrift sem kallar á metill-fall sem staðgengilinn vantar er
+#   stöðvuð áður en hún fer af stað;
+# - `svgparser::read_svg("Gimaldid_Logo.svg")` teiknar ekkert ef merkið er ekki til staðar: merki Gímaldisins er
+#   ekki hluti af þessari geymslu. Settu skrána í rót geymslunnar (og settu upp svgparser) til að teikna það;
+# - `hg_data(url)` (úr hagstofa-pakkanum) les `episodes/<slug>/data/reconstructed/<TABLE>.csv` í stað töflunnar á
+#   vefnum ef þátturinn hefur slíka skrá: töflu Hagstofunnar skorna niður í þau ár sem lágu fyrir þegar þátturinn fór í
+#   loftið, svo forskrift teiknar mynd þáttarins þótt Hagstofan hafi bætt við árum síðan. Þessar skrár voru gerðar eftir að þátturinn fór
+#   í loftið og README-skrá hans segir það (víddadálkar eru lesnir sem texti og síðasti dálkurinn sem tölur, eins og
+#   hagstofa-pakkinn skilar þeim). Eyddu skránni til að keyra á töflu dagsins;
+# - það prentar ekki, frekar en source(), gildi á efsta stigi forskriftar (stök `p1`-lína): ef mynd er prentuð fyrst
+#   breytist það hvernig ggsave() teiknar hana síðan, og myndir þáttanna voru vistaðar óprentaðar. Mynd sem
+#   forskrift prentar sérstaklega fer í PNG-tæki sem er hent, því Rscript hefur engan skjá.
 #
-# Base R only, but for readr to read a reconstructed table. Each episode's README lists the packages its scripts load.
+# Aðeins grunn-R, nema readr til að lesa endurgerða töflu. README-skrá hvers þáttar telur upp pakkana sem
+# forskriftir hans hlaða.
 
 local({
   args <- commandArgs(trailingOnly = TRUE)
   project <- identical(args[1], "--project")
   if (project) args <- args[-1]
-  if (length(args) != 1) stop("usage: Rscript R/run_episode.R [--project] episodes/<slug>/R/<script>.R", call. = FALSE)
+  if (length(args) != 1) stop("notkun: Rscript R/run_episode.R [--project] episodes/<slug>/R/<script>.R", call. = FALSE)
 
   if (!isTRUE(l10n_info()[["UTF-8"]])) {
     for (loc in c("en_US.UTF-8", "C.UTF-8")) if (nzchar(suppressWarnings(Sys.setlocale("LC_ALL", loc)))) break
   }
 
-  # WHY: Rscript passes its own path with spaces encoded as "~+~".
+  # HVERS VEGNA: Rscript gefur sína eigin slóð með bilum kóðuðum sem "~+~".
   self <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1]), fixed = TRUE)
   root <- normalizePath(file.path(dirname(self), ".."), mustWork = TRUE)
   script <- normalizePath(args[1], mustWork = TRUE)
   rel <- substring(script, nchar(root) + 2)
   parts <- strsplit(rel, "/", fixed = TRUE)[[1]]
   if (!startsWith(script, paste0(root, "/")) || length(parts) < 3 || parts[1] != "episodes") {
-    stop("run_episode.R: ", args[1], " is not a script under episodes/<slug>/", call. = FALSE)
+    stop("run_episode.R: ", args[1], " er ekki forskrift undir episodes/<slug>/", call. = FALSE)
   }
   slug <- parts[2]
   episode <- file.path(root, "episodes", slug)
 
   if (project) {
-    # The copy is made once and then kept: a file an earlier script in the run order wrote stays for the next one.
-    # Delete out/<slug>/ to start again from the published files.
+    # Afritið er gert einu sinni og síðan geymt, svo skrá sem fyrri forskrift í keyrsluröðinni skrifaði helst fyrir
+    # þá næstu. Eyddu out/<slug>/ til að byrja aftur frá birtu skránum.
     out <- file.path(root, "out", slug)
     published <- setdiff(
       list.files(episode, all.files = TRUE, no.. = TRUE, recursive = TRUE),
@@ -93,7 +94,7 @@ local({
     if (file.exists(path) && requireNamespace("svgparser", quietly = TRUE)) {
       return(svgparser::read_svg(path, ...))
     }
-    message("run_episode.R: ", path, " is not here (or svgparser is not installed); the figure is drawn without it")
+    message("run_episode.R: ", path, " er ekki h\u00e9r (e\u00f0a svgparser er ekki uppsettur); myndin er teiknu\u00f0 \u00e1n \u00feess")
     grid::nullGrob()
   }
   helpers$.sirkabat_hg_data <- function(url, ...) {
@@ -102,8 +103,8 @@ local({
     if (!file.exists(file)) {
       return(hagstofa::hg_data(url, ...))
     }
-    message("run_episode.R: ", table, " is read from episodes/", slug, "/data/reconstructed/", basename(file),
-      ", not fetched live (see the episode's README)")
+    message("run_episode.R: ", table, " er lesin \u00far episodes/", slug, "/data/reconstructed/", basename(file),
+      ", ekki s\u00f3tt \u00e1 vefinn (sj\u00e1 README-skr\u00e1 \u00fe\u00e1ttarins)")
     n <- length(readr::spec_csv(file, n_max = 0)$cols)
     d <- readr::read_csv(file,
       col_types = paste0(strrep("c", n - 1), "d"), na = "", progress = FALSE,
@@ -153,8 +154,7 @@ local({
 
   missing <- setdiff(intersect(setdiff(shim$metill_exports, provided), called), defined)
   if (length(missing)) {
-    stop("run_episode.R: ", rel, " calls metill's ", paste(unique(missing), collapse = ", "),
-      ", which R/metill_shim.R does not provide",
+    stop("run_episode.R: ", rel, " kallar \u00e1 metill-f\u00f6ll sem R/metill_shim.R hefur ekki: ", paste(unique(missing), collapse = ", "),
       call. = FALSE
     )
   }
@@ -171,7 +171,7 @@ local({
   made <- list.files(out, recursive = TRUE, full.names = FALSE)
   made <- made[file.mtime(file.path(out, made)) >= stamp]
   message(
-    "run_episode.R: ", rel, " done; written in ", if (project) paste0("out/", slug, "/") else "the repository", ": ",
-    if (length(made)) paste(made, collapse = ", ") else "nothing"
+    "run_episode.R: ", rel, " b\u00fain; skrifa\u00f0 \u00ed ", if (project) paste0("out/", slug, "/") else "geymsluna", ": ",
+    if (length(made)) paste(made, collapse = ", ") else "ekkert"
   )
 })
